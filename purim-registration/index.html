@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>סעודת פורים – מצפה הנחל | Purim Feast – Mitzpe HaNachal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ── Reset & base ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:     #6a1b9a;
+      --purple-lt:  #9c4dcc;
+      --gold:       #f9a825;
+      --gold-lt:    #ffd54f;
+      --bg:         #fdf6ff;
+      --card:       #ffffff;
+      --text:       #2d1b4e;
+      --muted:      #7b6f8a;
+      --radius:     18px;
+      --shadow:     0 8px 32px rgba(106,27,154,.12);
+      --input-bg:   #f7f0ff;
+      --input-bdr:  #d4b8f0;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0 0 3rem;
+    }
+
+    /* ── Hero header ───────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-lt) 60%, #b83280 100%);
+      color: #fff;
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "🎭 🌟 🎉 🌟 🎭";
+      display: block;
+      font-size: 1.5rem;
+      letter-spacing: .5rem;
+      margin-bottom: 1rem;
+      opacity: .85;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      text-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+
+    .hero h1 span.en {
+      display: block;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 300;
+      opacity: .88;
+      margin-top: .35rem;
+      letter-spacing: .04em;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 1.25rem;
+      background: var(--gold);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: clamp(.85rem, 2.5vw, 1rem);
+      padding: .45rem 1.4rem;
+      border-radius: 50px;
+      box-shadow: 0 2px 12px rgba(249,168,37,.45);
+      letter-spacing: .02em;
+    }
+
+    .hero-details {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .75rem 2rem;
+      font-size: clamp(.9rem, 2.5vw, 1.05rem);
+      opacity: .93;
+    }
+
+    .hero-details .item {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    .hero-details .item span.icon { font-size: 1.25rem; }
+
+    /* ── Container ─────────────────────────────────────────────── */
+    .container {
+      max-width: 640px;
+      margin: -1.5rem auto 0;
+      padding: 0 1rem;
+    }
+
+    /* ── Card ──────────────────────────────────────────────────── */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: .25rem;
+      text-align: center;
+    }
+
+    .card-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: .92rem;
+      margin-bottom: 1.75rem;
+    }
+
+    /* ── Form ──────────────────────────────────────────────────── */
+    .field {
+      margin-bottom: 1.35rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: .97rem;
+      margin-bottom: .45rem;
+      color: var(--text);
+    }
+
+    label .en-label {
+      font-weight: 300;
+      font-size: .82rem;
+      color: var(--muted);
+      margin-right: .4rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-bdr);
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--purple-lt);
+      box-shadow: 0 0 0 3px rgba(156,77,204,.18);
+    }
+
+    input::placeholder, textarea::placeholder { color: #bba8d4; }
+
+    .counter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Custom number spinner */
+    .counter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .counter-wrap button {
+      flex-shrink: 0;
+      width: 2.6rem;
+      height: 2.75rem;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .counter-wrap button:first-child { border-radius: 10px 0 0 10px; }
+    .counter-wrap button:last-child  { border-radius: 0 10px 10px 0; }
+    .counter-wrap button:hover { background: var(--purple-lt); }
+
+    .counter-wrap input {
+      border-radius: 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-right: none;
+      border-left: none;
+      padding: .75rem .5rem;
+      min-width: 0;
+    }
+
+    .counter-wrap input:focus { box-shadow: none; border-color: var(--input-bdr); }
+
+    /* hide browser arrows */
+    input[type=number] { -moz-appearance: textfield; }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { display: none; }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    /* ── Submit button ─────────────────────────────────────────── */
+    .btn-submit {
+      width: 100%;
+      margin-top: .5rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-lt) 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(106,27,154,.3);
+      transition: transform .15s, box-shadow .15s;
+      letter-spacing: .02em;
+    }
+
+    .btn-submit:hover  { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(106,27,154,.38); }
+    .btn-submit:active { transform: translateY(0);    box-shadow: 0 2px 8px  rgba(106,27,154,.3);  }
+    .btn-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+
+    /* ── State messages ────────────────────────────────────────── */
+    .msg {
+      display: none;
+      text-align: center;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-top: 1.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .msg.success {
+      display: block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1.5px solid #a5d6a7;
+    }
+
+    .msg.error {
+      display: block;
+      background: #fce4ec;
+      color: #c62828;
+      border: 1.5px solid #ef9a9a;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 1.1rem;
+      height: 1.1rem;
+      border: 2.5px solid rgba(255,255,255,.45);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: middle;
+      margin-left: .5rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Footer note ───────────────────────────────────────────── */
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* ── Responsive tweaks ─────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .card { padding: 1.5rem 1.25rem 2rem; }
+      .counter-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<header class="hero">
+  <h1>
+    סעודת פורים – מצפה הנחל
+    <span class="en">Purim Feast – Mitzpe HaNachal</span>
+  </h1>
+  <div class="badge">חג פורים שמח! 🥳</div>
+  <div class="hero-details">
+    <div class="item"><span class="icon">📅</span> י״ד באדר · ג׳ במרץ (3/3)</div>
+    <div class="item"><span class="icon">🌿</span> בפרגולה · At the Pergola</div>
+    <div class="item"><span class="icon">🕌</span> מיד אחרי מנחה · Right after Mincha</div>
+  </div>
+</header>
+
+<!-- ══ FORM CARD ══════════════════════════════════════════════════ -->
+<div class="container">
+  <div class="card">
+    <p class="card-title">📋 הרשמה לסעודה | Sign Up</p>
+    <p class="card-sub">מלאו את הפרטים ונשמח לארח אתכם&nbsp;· Fill in your details, we'd love to host you!</p>
+
+    <form id="reg-form" novalidate>
+
+      <!-- Family name -->
+      <div class="field">
+        <label for="family">
+          שם משפחה
+          <span class="en-label">/ Family name</span>
+        </label>
+        <input
+          type="text"
+          id="family"
+          name="family"
+          placeholder="כהן / Cohen"
+          required
+          autocomplete="family-name"
+        />
+      </div>
+
+      <!-- Counts -->
+      <div class="counter-row">
+        <div class="field">
+          <label for="adults">
+            מבוגרים
+            <span class="en-label">/ Adults</span>
+          </label>
+          <div class="counter-wrap">
+            <button type="button" aria-label="הפחת מבוגר" onclick="adjust('adults',-1)">−</button>
+            <input type="number" id="adults" name="adults" value="2" min="0" max="30" />
+            <button type="button" aria-label="הוסף מבוגר" onclick="adjust('adults',1)">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="children">
+            ילדים
+            <span class="en-label">/ Children</span>
+          </label>
+          <div class="counter-wrap">
+            <button type="button" aria-label="הפחת ילד" onclick="adjust('children',-1)">−</button>
+            <input type="number" id="children" name="children" value="0" min="0" max="30" />
+            <button type="button" aria-label="הוסף ילד" onclick="adjust('children',1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bringing -->
+      <div class="field">
+        <label for="bringing">
+          מה מביאים?
+          <span class="en-label">/ What are you bringing?</span>
+        </label>
+        <textarea
+          id="bringing"
+          name="bringing"
+          placeholder="למשל: סלט, בקבוק יין, קינוח... / e.g. salad, wine, dessert..."
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submit-btn">
+        📩 שלח רישום | Register
+      </button>
+
+      <div id="success-msg" class="msg success" role="alert">
+        🎉 תודה! הרישום שלכם התקבל בהצלחה.<br />
+        <span style="font-weight:400">Thank you! Your registration was received.</span>
+      </div>
+      <div id="error-msg" class="msg error" role="alert">
+        ⚠️ אירעה שגיאה. נסו שוב או פנו אלינו ישירות.<br />
+        <span style="font-weight:400">Something went wrong. Please try again.</span>
+      </div>
+
+    </form>
+  </div>
+
+  <p class="footer-note">
+    המידע נשמר אצל מארגני הסעודה בלבד.<br />
+    Data is saved for event organizers only.
+  </p>
+</div>
+
+<script>
+  /* ── Counter helpers ─────────────────────────────────────────── */
+  function adjust(fieldId, delta) {
+    const el = document.getElementById(fieldId);
+    const val = parseInt(el.value, 10) || 0;
+    const next = Math.max(0, Math.min(30, val + delta));
+    el.value = next;
+  }
+
+  /* ── Form submit ─────────────────────────────────────────────── */
+  const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+  document.getElementById('reg-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const btn      = document.getElementById('submit-btn');
+    const successEl = document.getElementById('success-msg');
+    const errorEl   = document.getElementById('error-msg');
+
+    // Hide previous messages
+    successEl.style.display = 'none';
+    errorEl.style.display   = 'none';
+
+    // Validate
+    const family   = document.getElementById('family').value.trim();
+    const adults   = parseInt(document.getElementById('adults').value, 10) || 0;
+    const children = parseInt(document.getElementById('children').value, 10) || 0;
+    const bringing = document.getElementById('bringing').value.trim();
+
+    if (!family) {
+      document.getElementById('family').focus();
+      document.getElementById('family').style.borderColor = '#c62828';
+      setTimeout(() => document.getElementById('family').style.borderColor = '', 1800);
+      return;
+    }
+
+    // Loading state
+    btn.disabled = true;
+    btn.innerHTML = 'שולח... <span class="spinner"></span>';
+
+    const payload = {
+      family,
+      adults,
+      children,
+      bringing,
+      timestamp: new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' })
+    };
+
+    try {
+      // Use no-cors to avoid CORS issues with Apps Script
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode:   'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      // no-cors means we can't read the response, but if no exception → success
+      successEl.style.display = 'block';
+      e.target.reset();
+      document.getElementById('adults').value   = '2';
+      document.getElementById('children').value = '0';
+      btn.innerHTML = '✅ נשלח! | Sent!';
+      setTimeout(() => {
+        btn.disabled  = false;
+        btn.innerHTML = '📩 שלח רישום נוסף | Register another';
+        successEl.style.display = 'none';
+      }, 5000);
+
+    } catch (err) {
+      errorEl.style.display = 'block';
+      btn.disabled  = false;
+      btn.innerHTML = '📩 שלח רישום | Register';
+    }
+  });
+</script>
+
+</body>
+</html>
